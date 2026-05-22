@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4688 ParentProcessName IN ("winword.exe","excel.exe","outlook.exe")
+| stats count by ParentProcessName, ProcessName, CommandLine

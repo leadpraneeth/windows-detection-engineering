@@ -1,0 +1,4 @@
+DeviceProcessEvents
+| where FileName == "certutil.exe"
+| where ProcessCommandLine has "http"
+| project Timestamp, DeviceName, ProcessCommandLine

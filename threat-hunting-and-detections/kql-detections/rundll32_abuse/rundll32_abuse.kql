@@ -1,0 +1,4 @@
+DeviceProcessEvents
+| where FileName == "rundll32.exe"
+| where ProcessCommandLine has_any ("AppData","Temp","javascript","mshtml")
+| project Timestamp, DeviceName, ProcessCommandLine

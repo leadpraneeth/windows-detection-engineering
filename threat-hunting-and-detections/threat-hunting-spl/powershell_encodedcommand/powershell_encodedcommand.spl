@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4688 (CommandLine="*-enc*" OR CommandLine="*-encodedcommand*" OR CommandLine="*FromBase64String*")
+| stats count by Computer, User, CommandLine

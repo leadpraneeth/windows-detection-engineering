@@ -1,0 +1,3 @@
+DeviceProcessEvents
+| where ProcessCommandLine has "schtasks"
+| project Timestamp, DeviceName, ProcessCommandLine

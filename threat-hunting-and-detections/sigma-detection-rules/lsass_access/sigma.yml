@@ -1,0 +1,17 @@
+title: LSASS Process Access Attempt
+id: 9a8c1b2d-7e3f-4d9a-b11c-444444444444
+author: Praneeth
+description: Detects access attempts to LSASS process which may indicate credential dumping.
+status: experimental
+
+logsource:
+  product: windows
+  category: process_access
+
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+
+  condition: selection
+
+level: critical

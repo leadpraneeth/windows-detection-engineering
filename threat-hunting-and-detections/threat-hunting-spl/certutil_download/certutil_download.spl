@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4688 Image="*\\certutil.exe" (CommandLine="*-urlcache*" OR CommandLine="*http://*" OR CommandLine="*https://*")
+| table _time, Computer, User, CommandLine

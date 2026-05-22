@@ -1,0 +1,20 @@
+title: PsExec Lateral Movement Activity
+id: 8c1a2b3d-7e9f-4c11-b22c-555555555555
+author: Praneeth
+description: Detects potential lateral movement using PsExec or ADMIN$ share.
+status: experimental
+
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection:
+    CommandLine|contains:
+      - 'psexec'
+      - '\\ADMIN$'
+      - 'PSEXESVC'
+
+  condition: selection
+
+level: high

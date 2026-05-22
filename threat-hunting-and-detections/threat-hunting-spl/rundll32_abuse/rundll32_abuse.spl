@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4688 Image="*\\rundll32.exe" (CommandLine="*AppData*" OR CommandLine="*Temp*" OR CommandLine="*javascript*" OR CommandLine="*mshtml*")
+| stats count by Computer, User, CommandLine

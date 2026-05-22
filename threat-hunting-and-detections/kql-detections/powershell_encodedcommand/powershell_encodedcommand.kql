@@ -1,0 +1,5 @@
+DeviceProcessEvents
+| where FileName in~ ("powershell.exe","pwsh.exe")
+| where ProcessCommandLine has "-enc"
+    or ProcessCommandLine has "FromBase64String"
+| project Timestamp, DeviceName, ProcessCommandLine

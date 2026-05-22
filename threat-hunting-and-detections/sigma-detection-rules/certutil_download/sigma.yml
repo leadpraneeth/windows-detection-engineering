@@ -1,0 +1,21 @@
+title: Certutil Download Abuse
+id: 7c2d1a9f-8b3a-4c1e-9c11-222222222222
+author: Praneeth
+description: Detects certutil being used to download files from external URLs.
+status: experimental
+
+logsource:
+  product: windows
+  category: process_creation
+
+detection:
+  selection:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+      - '-urlcache'
+      - 'http://'
+      - 'https://'
+
+  condition: selection
+
+level: high

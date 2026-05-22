@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4688 (CommandLine="*psexec*" OR CommandLine="*ADMIN$*" OR CommandLine="*PSEXESVC*")
+| stats count by Computer, User, CommandLine

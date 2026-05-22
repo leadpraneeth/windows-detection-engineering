@@ -1,0 +1,2 @@
+index=windows sourcetype=WinEventLog:Security EventCode=4698 (TaskName="*" AND TaskContent="*powershell*")
+| stats count by Computer, User, TaskName

@@ -1,0 +1,4 @@
+DeviceEvents
+| where ActionType == "ProcessAccessed"
+| where ProcessName endswith "lsass.exe"
+| project Timestamp, DeviceName, InitiatingProcessFileName
