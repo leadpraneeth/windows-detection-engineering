@@ -1,2 +1,4 @@
-index=windows sourcetype=WinEventLog:Security EventCode=4688 (CommandLine="*-enc*" OR CommandLine="*-encodedcommand*" OR CommandLine="*FromBase64String*")
-| stats count by Computer, User, CommandLine
+index=windows sourcetype=WinEventLog:Security EventCode=4625
+| stats count as FailedAttempts by Account_Name, Source_Network_Address
+| where FailedAttempts > 10
+| sort - FailedAttempts
